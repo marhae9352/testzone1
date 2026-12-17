@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.OMOK_URL="https://script.google.com/macros/s/AKfycbwQccXPnCmSoWr-_3luvXOgnQXXYb4cCXYi9JloUF0x5OWAOaauQQNruozAkdDDyrCc_w/exec"</script><title>오목대회 진행</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efc67c,#2b1a0e);--ink:light-dark(#21150b,#f8e7cb);--line:light-dark(#a8742c,#6d4824);--card:light-dark(#fff6e2,#3d2716);--red:light-dark(#b8150f,#ff7a66);--btn:light-dark(#b8150f,#c92a1e);--dim:light-dark(#5e4118,#d3b288)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:"Do Hyeon","Malgun Gothic",sans-serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(34px,5vw,50px)}h2{font-size:30px}
+section,footer{padding:26px max(4vw,16px)}section>*{max-width:1240px;margin-inline:auto}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:none;padding:6px 16px;font-weight:600}
+button:disabled{opacity:.4;cursor:default}.main{background:var(--btn);border-color:var(--btn);color:#fff;font-size:19px;padding:10px 24px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.st{display:grid;place-items:center;border-radius:50%;font-weight:700;width:46px;height:46px;font-size:20px;flex:none;line-height:1}
+.b{background:radial-gradient(circle at 34% 28%,#5c5c5c,#151515 58%);color:#fff;box-shadow:2px 3px 0 #0004}
+.w{background:radial-gradient(circle at 34% 28%,#fff,#e6e1d6 75%);color:#1b1b1b;box-shadow:2px 3px 0 #0004}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.set{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;margin-top:18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}form .full{grid-column:1/-1}
+label{font-weight:600}label small{font-weight:400;color:var(--dim);font-size:14px}
+select,input:not([type=checkbox]){display:block;width:100%;min-height:46px;margin-top:3px;padding:6px 12px;font-size:18px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--btn)}
+#err{color:var(--red);font-weight:700}#err:empty{display:none}
+#cnt{font-size:18px}#cnt b{font-size:30px;font-family:"Do Hyeon",sans-serif;font-weight:400}
+#pan{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));border:3px solid var(--line);border-radius:6px;padding:6px;margin-top:8px}
+#pan button{border:0;padding:0;border-radius:0;height:58px;display:grid;place-items:center;background:linear-gradient(var(--line),var(--line)) center/100% 1.5px no-repeat,linear-gradient(var(--line),var(--line)) center/1.5px 100% no-repeat}
+#pan .off{background:var(--bg);color:var(--red);border:2px dashed var(--red);font-size:13px;line-height:1.15;text-align:center;align-content:center}
+#pan .no{background:var(--bg);color:var(--dim);font-size:13px;line-height:1.15;text-align:center;align-content:center}
+@media(max-width:760px){.set{grid-template-columns:minmax(0,1fr)}}
+#note{font-weight:700;color:var(--red)}#note:empty{display:none}
+#tabs{margin:16px auto}#tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#games{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:12px}
+.g{background:var(--bg);border-radius:10px;padding:8px 12px 12px}.g p{font-size:14px;font-weight:600;color:var(--dim)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+.vs button{border:3px solid transparent;display:grid;justify-items:center;gap:4px;padding:6px;font-size:14px}
+.vs .st{width:60px;height:60px;font-size:27px}.vs .win{border-color:var(--red);color:var(--red)}.vs .lose{opacity:.4}
+.vs .wait{background:none;border:2px dashed var(--line);box-shadow:none;color:var(--dim);font-size:15px}
+.bye{display:flex;gap:14px;align-items:center;font-weight:700;padding-top:8px}.bye .st{width:60px;height:60px;font-size:27px}
+#msg{margin-top:16px;font-size:18px;font-weight:600}
+#rank{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:18px;align-items:center;font:400 28px "Do Hyeon","Malgun Gothic",sans-serif}#rank b{color:var(--red);font-size:44px;font-weight:400}
+#save{margin-top:14px;font-weight:600}#save:empty{display:none}#save a{color:inherit;display:inline-flex;align-items:center;min-height:44px}#save .bad{color:var(--red)}
+#tree{overflow-x:auto;margin-top:12px}#tree svg{display:block;width:100%;min-width:640px;max-width:1000px;margin:auto;height:auto}
+#tree text{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif;font-weight:700;text-anchor:middle}
+footer{border-top:2px solid var(--line);text-align:center;font-size:14px}
+@media print{@page{size:A4 portrait;margin:9mm}:root{color-scheme:light!important;--bg:#fff;--card:#fff}
+#top,#setup,#play,#pr,footer{display:none!important}#whole{padding:0}#whole h2{text-align:center}#tree{overflow:visible}#tree svg{min-width:0;max-width:none;width:100%;height:auto;max-height:252mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+#top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px)}
+#net{font-weight:600;font-size:15px}#net.bad{color:var(--red)}
+#gate form{display:block;max-width:420px;margin:8vh auto}#gate input{margin:8px 0 14px;font-size:24px;letter-spacing:.1em}
+#grades button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+#rooms button{background:var(--card);border-color:var(--line);text-align:start;padding:12px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px}
+#rooms b{font:400 28px/1 "Do Hyeon","Malgun Gothic",sans-serif}#rooms .live{border-color:var(--ink);border-width:3px}#rooms .done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#eight{margin-top:16px}#eight b{font:400 26px "Do Hyeon","Malgun Gothic",sans-serif}#eight .top{background:var(--btn);color:#fff}
+#play{background:var(--card)}#play .g{border:2px solid var(--line)}#send{margin-top:14px;font-weight:600}#send:empty{display:none}
+</style></head><body>
+<div id="top"><h1 id="ttl0">오목대회</h1><div class="row"><span id="net" role="status"></span><button id="home" hidden>반 고르기</button></div></div>
+
+<section id="gate" hidden><form id="gf"><label>입장 코드<input id="pin" inputmode="numeric" autocomplete="off"></label><button class="main">들어가기</button><p id="gerr" role="alert" style="margin-top:12px;font-weight:700;color:var(--red)"></p></form></section>
+
+<section id="pick" hidden><div class="row" id="grades"></div><div id="rooms"></div></section>
+
+<section id="setup" hidden>
+<h2 id="sttl"></h2>
+<div class="set"><form id="f">
+<label>시작번호<input id="from" type="number" inputmode="numeric" min="1"></label>
+<label>끝번호<input id="to" type="number" inputmode="numeric" min="1"></label>
+<label class="full">결번 <small>(학적에 없는 번호) 예: 7, 15</small><input id="gone" autocomplete="off" placeholder="없으면 비워 두세요"></label>
+<label class="full">결석생 번호 <small>예: 3, 12, 20-22</small><input id="abs" autocomplete="off" placeholder="없으면 비워 두세요"></label>
+<label class="chk full"><input type="checkbox" id="t3">3·4위전 하기</label>
+<p id="err" class="full" role="alert"></p>
+<button class="main full" id="draw">대진표 뽑기</button><button type="button" class="full" id="cancel">취소하고 대진표로 돌아가기</button>
+</form><div><p id="cnt"></p><div id="pan"></div><p style="margin-top:8px;color:var(--dim)">돌을 누르면 결석, 다시 누르면 참석으로 바뀝니다.</p></div></div>
+</section>
+
+<section id="play" hidden>
+<div class="row" style="justify-content:space-between"><h2 id="ttl"></h2><div class="row"><button id="back">직전 대진표로 되돌리기</button><button id="redo">대진표 다시 뽑기</button></div></div>
+<div id="rank" aria-live="polite"></div><div class="row" id="eight"></div><div class="row" id="send" role="status"></div>
+<div class="row" id="tabs"></div>
+<p>이긴 학생의 돌을 누르면 다음 라운드로 올라갑니다. 흑이 먼저 둡니다. 잘못 눌렀으면 같은 돌을 한 번 더 눌러 취소하세요.</p>
+<div id="games" style="margin-top:12px"></div><div class="row" id="msg"></div>
+</section>
+<section id="whole" hidden><div class="row" style="justify-content:space-between"><h2 id="ttl2"></h2><button id="pr">인쇄하기 (A4 한 장)</button></div><div id="tree"></div></section>
+<footer>만든사람 : 미사강변중학교 백여사</footer>
+<script>
+/* ---------- 대진 규칙 (화면과 서버가 똑같이 사용) ---------- */
+/* bye: 부전승 자리. 번호 하나(-1이면 없음) 또는 여러 자리의 목록 */
+function pairOf(n, bye) { const o = [], rest = [].concat(bye); for (let i = 0; i < n;) if (rest.includes(i)) o.push([i++]); else { o.push([i, i + 1]); i += 2; } return o; }
+/* 홀수인 라운드에서만 1명 부전승. 한 학생에게 부전승이 되도록 겹치지 않는 자리를 찾는다 */
+function restsOf(n) { if (n % 2 === 0) return [-1]; const out = []; for (let i = 0; i < n; i += 2) out.push(i); return out; }
+function planOf(n) {
+  let best = null;
+  (function go(s, byes, worst) {
+    if (best && best.w <= worst) return;
+    if (s.length === 1) { best = { w: worst, byes: byes }; return; }
+    restsOf(s.length).forEach(b => { const next = pairOf(s.length, b).map(p => p.length < 2 ? s[p[0]] + 1 : Math.max(s[p[0]], s[p[1]]));
+      go(next, byes.concat([b]), Math.max(worst, ...next)); });
+  })(Array(n).fill(0), [], 0);
+  return best.byes;
+}
+function viewOf(st) {
+  let v = st.order;
+  const out = st.rs.map(R => { const g = pairOf(v.length, R.bye), cur = v;
+    v = g.map((p, i) => p.length < 2 ? cur[p[0]] : R.win[i] == null ? null : cur[p[R.win[i]]]); return { v: cur, g: g, R: R }; });
+  const L = out.length, F = out[L - 1], S = out[L - 2];
+  const loser = (q, i) => q.g[i].length < 2 || q.R.win[i] == null ? null : q.v[q.g[i][1 - q.R.win[i]]];
+  let third = null, tp = null;
+  if (S) { const real = S.g.map((g, i) => g.length > 1 ? i : -1).filter(i => i >= 0);
+    if (real.length === 2) tp = real.map(i => loser(S, i)); else third = loser(S, real[0]); }
+  if (tp && st.t3 && st.third.win != null) third = tp[st.third.win];
+  return { out: out, champ: v[0], second: loser(F, 0), third: third, tp: st.t3 ? tp : null, tie: !st.t3 && tp && tp.every(x => x != null) ? tp : null };
+}
+/* 3라운드에 오른 학생(번호순). 아직 다 정해지지 않았으면 null. 시트 칸이 9개라 9명을 넘으면 그다음 라운드로 본다 */
+function poolOf(V) { let i = Math.min(2, V.out.length - 1); while (V.out[i].v.length > 9) i++;
+  if (i === 0 && V.champ == null) return null;
+  const v = V.out[i].v; return v.every(x => x != null) ? v.slice().sort((a, b) => a - b) : null; }
+/* 시트로 보낼 내용이 바뀌었는지 견주는 표시 */
+function sendKey(V) { const e = poolOf(V); return e ? JSON.stringify([e, V.champ, V.champ == null ? null : V.second]) : ''; }
+/* 한 경기의 두 선수. 부전승이거나 없는 경기면 null */
+function playersOf(st, r, g) { const V = viewOf(st); if (r === 't') return V.tp; const q = V.out[r], p = q && q.g[g]; return p && p.length === 2 ? [q.v[p[0]], q.v[p[1]]] : null; }
+/* 승자를 정한다(k: 0, 1, null=취소). 결과가 바뀌면 그 학생이 올라간 뒤 경기만 지운다 */
+function setWin(st, r, g, k) {
+  if (r === 't') { st.third.win = k; return; }
+  if (st.rs[r].win[g] === k) return;
+  st.rs[r].win[g] = k;
+  const V = viewOf(st), L = st.rs.length;
+  if (r === L - 2) st.third.win = null;
+  for (let q = r + 1; q < L; q++) { g = V.out[q].g.findIndex(x => x.includes(g)); st.rs[q].win[g] = null; if (q === L - 2) st.third.win = null; }
+}
+function roundName(n, r) { return n === 2 ? '결승' : r < 3 ? (r + 1) + '라운드' : n === 4 ? '4강' : n === 3 ? '준결승' : (r + 1) + '라운드'; }
+
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={get:k=>{try{return localStorage.getItem('omokweb-'+k)||''}catch{return''}},set:(k,v)=>{try{localStorage.setItem('omokweb-'+k,v)}catch{}}};
+let pin=mem.get('pin'),name='오목대회',gr=+mem.get('gr')||1,room=null,list={},st=null,back=false,tab=0,editing=false,cfg=null;
+let queue=[],working=false,failed=false,gone=0,armed='',gate=false;
+
+const call=q=>{const t=JSON.stringify({pin,...q});
+  if(window.OMOK_URL)return fetch(window.OMOK_URL,{method:'POST',body:t,credentials:'omit'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  return new Promise((ok,no)=>google.script.run.withSuccessHandler(x=>{try{ok(JSON.parse(x))}catch(e){no(e)}}).withFailureHandler(no).api(t))};
+function net(t,bad){$('net').textContent=t;$('net').className=bad?'bad':''}
+function show(...ids){for(const s of['gate','pick','setup','play','whole'])$(s).hidden=!ids.includes(s);$('home').hidden=!room}
+
+function parse(t,label){const out=new Set,bad=[];
+  for(const k of t.normalize('NFKC').replace(/번/g,' ').replace(/\s*[-~–]\s*/g,'-').split(/[\s,.，、\/]+/).filter(Boolean)){
+    const m=k.match(/^(\d{1,4})(?:-(\d{1,4}))?$/);
+    if(!m){bad.push(k);continue}
+    const a=+m[1],b=+(m[2]??m[1]);for(let i=Math.min(a,b);i<=Math.max(a,b);i++)out.add(i)}
+  return{out,err:bad.length?`${label}에서 "${bad.join(', ')}"을(를) 읽지 못했습니다. 숫자를 쉼표로 구분해 주세요.`:''}}
+
+function roster(){const a=+cfg.from,b=+cfg.to,g=parse(cfg.gone,'결번'),x=parse(cfg.abs,'결석생 번호');let err='';
+  if(!cfg.from||!cfg.to||!Number.isInteger(a)||!Number.isInteger(b)||a<1||b>9999)err='시작번호와 끝번호를 1 이상의 숫자로 넣어 주세요.';
+  else if(a>b)err='끝번호가 시작번호보다 작습니다.';else if(b-a>99)err='한 번에 100명까지 넣을 수 있습니다.';
+  if(err)return{err,all:[],here:[],g:g.out,x:x.out};
+  const all=[];for(let i=a;i<=b;i++)all.push(i);
+  const far=[...new Set([...g.out,...x.out])].filter(i=>i<a||i>b),here=all.filter(i=>!g.out.has(i)&&!x.out.has(i));
+  err=g.err||x.err||(far.length?`${far.slice(0,8).join(', ')}번은 ${a}~${b}번 범위 밖입니다.`:'')||(here.length<2?'참석 학생이 2명 이상이어야 합니다.':'');
+  return{err,all,here,g:g.out,x:x.out}}
+function card(title,id,ps,black,win){
+  const ready=ps.every(x=>x!=null);
+  const side=k=>{const p=ps[k],c=black===k?'b':'w';
+    return`<button id="${id}-${k}" data-g="${id}" data-k="${k}" class="${win==null?'':win===k?'win':'lose'}" ${ready?'':'disabled'} aria-pressed="${win===k}" aria-label="${p==null?'선수 미정':`${p}번 승리, ${black===k?'흑':'백'}`}"><span class="st ${p==null?'wait':c}">${p??'미정'}</span>${win===k?'승리':black===k?'흑 (먼저)':'백'}</button>`};
+  return`<div class="g"><p>${title}</p><div class="vs">${side(black)}<span>대</span>${side(1-black)}</div></div>`}
+
+
+function drawPick(){show('pick');$('ttl0').textContent=name;
+  $('grades').innerHTML=[1,2,3].map(i=>`<button data-gr="${i}" aria-pressed="${i===gr}">${i}학년</button>`).join('');
+  $('rooms').innerHTML=Array.from({length:15},(_,i)=>{const c=i+1,s=list[gr+'-'+c];
+    return`<button data-cl="${c}" class="${!s?'':s.champ!=null?'done':'live'}"><b>${c}반</b><span>${!s?'시작 전':s.champ!=null?`우승 ${s.champ}번<br>준우승 ${s.second}번`:s.pool?`3라운드 진출<br>${s.pool.join(', ')}`:`${s.n}명 참가<br>${esc(s.round)}, 남은 경기 ${s.left}개`}</span></button>`}).join('')}
+
+function drawSetup(){show('setup');const r=roster();$('ttl0').textContent=name;$('sttl').textContent=`${room.gr}학년 ${room.cl}반 참석 학생 정하기`;
+  $('err').textContent=r.err;$('draw').disabled=!!r.err||working;$('cancel').hidden=!st;
+  const any=st&&st.rs.some(R=>R.win.some(w=>w!=null));
+  $('draw').textContent=working?'뽑는 중입니다':armed==='draw'?'지금 승패 기록이 사라집니다. 한 번 더 누르면 새로 뽑습니다':any?'대진표 다시 뽑기':'대진표 뽑기';
+  const ng=r.all.filter(i=>r.g.has(i)).length,nx=r.all.filter(i=>r.x.has(i)&&!r.g.has(i)).length;
+  $('cnt').innerHTML=`참석 <b>${r.here.length}</b>명, 결석 ${nx}명, 결번 ${ng}개`;
+  $('pan').innerHTML=r.all.map(i=>r.g.has(i)?`<button type="button" class="no" disabled>${i}<br>결번</button>`
+    :r.x.has(i)?`<button type="button" class="off" id="p${i}" data-n="${i}" aria-label="${i}번 결석">${i}<br>결석</button>`
+    :`<button type="button" id="p${i}" data-n="${i}" aria-label="${i}번 참석"><span class="st ${i%2?'b':'w'}">${i}</span></button>`).join('')}
+
+function drawPlay(){show('play','whole');const V=viewOf(st),L=V.out.length;tab=Math.min(tab,L-1);
+  const nm=`${room.gr}학년 ${room.cl}반`;$('ttl0').textContent=name;$('ttl').textContent=nm;$('ttl2').textContent=`${nm} ${name} 전체 대진표`;
+  $('back').hidden=!back;$('back').textContent=armed==='back'?'지금 대진표를 버리고 되돌립니다. 한 번 더 누르세요':'직전 대진표로 되돌리기';
+  $('tabs').innerHTML=V.out.map((q,r)=>`<button id="tab${r}" data-r="${r}" aria-pressed="${r===tab}">${roundName(q.v.length,r)}${r===L-1?'':` (${q.v.length}명)`}</button>`).join('');
+  const q=V.out[tab];let no=0;
+  let h=q.g.map(([a,b],i)=>b==null?'':card(tab===L-1?'결승전':`${++no}번 자리`,`r${tab}-${i}`,[q.v[a],q.v[b]],q.R.black[i],q.R.win[i])).join('');
+  q.g.filter(g=>g.length<2).forEach(g=>{const p=q.v[g[0]];h+=`<div class="g"><p>부전승 (상대 없이 다음 라운드로)</p><div class="bye"><span class="st ${p==null?'':'w'}" ${p==null?'style="border:2px dashed var(--line);font-size:15px"':''}>${p??'미정'}</span>${p==null?'앞 경기 승자':'자동 진출'}</div></div>`});
+  if(tab===L-1&&V.tp)h+=card('3·4위전','t',V.tp,st.third.black,st.third.win);
+  $('games').innerHTML=h;
+  const nx=tab<L-1?roundName(V.out[tab+1].v.length,tab+1):'';
+  const n=q.g.filter((g,i)=>g.length>1&&q.R.win[i]==null).length;
+  $('msg').innerHTML=tab<L-1?(n?`남은 경기 ${n}개. 남은 경기의 승자를 모두 고르면 다음 라운드로 이동할 수 있습니다.`:`승자를 모두 골랐습니다. 결과를 확인한 뒤 눌러 주세요. <button class="main" id="next">${nx}${nx.endsWith('드')?'로':'으로'} 이동하기</button>`):'';
+  const rk=[];if(V.champ!=null){rk.push(`<span>우승 <b>${V.champ}번</b></span><span>준우승 ${V.second}번</span>`);
+    if(V.third!=null)rk.push(`<span>3위 ${V.third}번</span>`);if(V.tie)rk.push(`<span>공동 3위 ${V.tie.join('번, ')}번</span>`)}
+  $('rank').innerHTML=rk.join('');$('rank').hidden=!rk.length;
+  const e8=poolOf(V);$('eight').hidden=!e8;$('eight').innerHTML=e8?`<b>3라운드 진출 ${e8.length}명</b>`+e8.map(x=>`<span class="st ${x===V.champ?'top':'w'}">${x}</span>`).join(''):'';
+  $('send').innerHTML=!e8?'':st.sent===sendKey(V)?`<span>${V.champ==null?'3라운드 진출자를':'3라운드 진출자와 1등·2등을'} 구글 시트로 보냈습니다.</span>`:queue.length||working?'<span>구글 시트로 보내는 중입니다.</span>':'<span style="color:var(--red)">대진표는 저장했지만 3라운드 진출자 탭에는 아직 적지 못했습니다.</span><button id="resend">다시 보내기</button>';
+  drawTree(V)}
+function drawTree(V){const W=118,X=r=>30+r*W;let y=0,s='',t='';
+  const ys=[[]];V.out[0].g.forEach(g=>{g.forEach(()=>{ys[0].push(y+52);y+=32});y+=9});
+  V.out.forEach((q,r)=>ys[r+1]=q.g.map(g=>g.reduce((a,i)=>a+ys[r][i],0)/g.length));
+  const H=y+40,node=(x,y,p,c)=>{const f=c==='b'?['#1c1c1c','#fff']:c==='c'?['#b8150f','#fff']:['#fffdf6','#1b1b1b'];
+    return p==null?`<circle cx="${x}" cy="${y}" r="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>`
+    :`<circle cx="${x}" cy="${y}" r="14.5" fill="${f[0]}" stroke="#3a2a18" stroke-width="1.2"/><text x="${x}" y="${y+5.2}" font-size="15" fill="${f[1]}">${p}</text>`};
+  V.out.forEach((q,r)=>{
+    t+=`<text x="${X(r)}" y="18" font-size="14" fill="var(--ink)">${roundName(q.v.length,r)}</text>`;
+    q.g.forEach((g,i)=>{const oy=ys[r+1][i],m=X(r)+W*.55,w=q.R.win[i];
+      const ln=(y,on)=>`<path d="M${X(r)} ${y}H${m}V${oy}H${X(r+1)}" fill="none" stroke="${on?'var(--red)':'var(--line)'}" stroke-width="${on?3.5:1.8}"/>`;
+      const bye=g.length<2,won=k=>bye?q.v[g[0]]!=null:w===k;
+      [0,1].filter(k=>k<g.length).sort((a,b)=>won(a)-won(b)).forEach(k=>s+=ln(ys[r][g[k]],won(k)));
+      g.forEach((p,k)=>t+=node(X(r),ys[r][p],q.v[p],!bye&&q.R.black[i]===k?'b':'w'));
+      if(bye)t+=`<text x="${X(r)+40}" y="${ys[r][g[0]]-6}" font-size="13" fill="var(--ink)">부전승</text>`})});
+  const L=V.out.length,cy=ys[L][0];
+  t+=`<text x="${X(L)}" y="18" font-size="14" fill="var(--ink)">우승</text>`+node(X(L),cy,V.champ,'c');
+  let w=X(L)+34;
+  if(V.tp){const x=X(L)-6,yy=Math.min(H-26,cy+86+(V.out[0].v.length>8?40:0)),k=st.third;
+    t+=`<text x="${x}" y="${yy-24}" font-size="14" fill="var(--ink)">3·4위전</text>`+node(x-22,yy,V.tp[0],k.black===0?'b':'w')+node(x+22,yy,V.tp[1],k.black===1?'b':'w');
+    if(k.win!=null&&V.third!=null)t+=`<text x="${x}" y="${yy+36}" font-size="14" fill="var(--red)">3위 ${V.third}번</text>`}
+  const HH=Math.max(H,V.tp?cy+150:0);
+  $('tree').innerHTML=`<svg viewBox="0 0 ${w} ${HH}" role="img" aria-label="전체 토너먼트 대진표">${s+t}</svg>`}
+
+
+function draw(){const id=document.activeElement?.id;
+  if(!room)drawPick();else if(!cfg&&!st)show();else if(!st||editing)drawSetup();else drawPlay();
+  if(id&&document.activeElement?.id!==id)$(id)?.focus({preventScroll:true})}
+function fill(){for(const k of['from','to','gone','abs'])$(k).value=cfg[k];$('t3').checked=cfg.t3}
+function newCfg(){cfg={from:'1',to:'34',gone:'',abs:'',t3:false,...(st?{...st.form,t3:st.t3}:{})};fill()}
+/* 아직 끝나지 않은 첫 라운드를 편다 */
+function openTab(){const V=viewOf(st),i=V.out.findIndex(o=>o.g.some((g,j)=>g.length>1&&o.R.win[j]==null));tab=i<0?V.out.length-1:i}
+/* 서버가 준 대진표를 받아들인다 */
+function take(r){if(r.name)name=r.name;const was=st?.id;st=r.st||null;back=!!r.back;gone=0;
+  if(st&&st.id!==was){openTab();editing=false;armed=''}if(!st)editing=false}
+function locked(){$('gerr').textContent=pin?'입장 코드가 맞지 않습니다.':'';pin='';mem.set('pin','');room=null;queue=[];gate=true;show('gate');net('')}
+
+async function load(quiet){if(working||queue.length||gate)return;const at=room;
+  try{if(!quiet)net('불러오는 중입니다');
+    const r=await call(at?{op:'get',...at}:{op:'list'});
+    if(at!==room||working||queue.length)return;
+    if(r.err==='pin')return locked();if(r.err)throw 0;
+    net('');
+    if(!at){list=r.list;name=r.name;return draw()}
+    if(r.st){if(!st||r.st.rev>st.rev){const ed=editing&&st&&r.st.id===st.id;take(r);if(ed)editing=true;if(!ed||!st)draw()}}
+    /* 잠깐 늦은 응답일 수 있어, 비었다는 답이 세 번 이어질 때만 지운다 */
+    else if(st&&++gone>=3||!st&&!cfg){take(r);newCfg();draw()}
+  }catch(e){if(at===room)net('인터넷 연결을 확인해 주세요. 자동으로 다시 시도합니다.',1)}}
+
+/* 승패는 화면에 먼저 표시하고 차례대로 서버에 저장한다 */
+async function flush(){if(working)return;working=true;failed=false;
+  while(queue.length&&!failed){const q=queue[0],at=room;net('저장하는 중입니다');
+    try{const r=await call({...q,...at});
+      if(r.err==='pin'){working=false;return locked()}
+      if(r.err==='busy')throw 0;
+      queue.shift();
+      if(r.err==='stale'){queue=[];take(r);net('다른 선생님이 먼저 고친 내용이 있어 최신 대진표로 바꾸었습니다. 확인 후 다시 눌러 주세요.',1);break}
+      if(r.err)throw r.err;
+      if(!queue.length){take(r);net('저장했습니다')}
+    }catch(e){failed=true;net('저장하지 못했습니다. 5초 뒤 다시 시도합니다. 창을 닫지 마세요.',1);setTimeout(flush,5000)}}
+  working=false;draw()}
+async function big(q){if(working||queue.length)return;working=true;net('저장하는 중입니다');draw();
+  try{const r=await call({...q,...room,id:st?st.id:''});working=false;
+    if(r.err==='pin')return locked();if(r.err&&r.err!=='stale')throw 0;
+    take(r);editing=false;if(!st)newCfg();net(r.err?'다른 선생님이 먼저 바꾼 대진표가 있어 그 대진표를 열었습니다.':'저장했습니다',!!r.err)
+  }catch(e){working=false;net('저장하지 못했습니다. 다시 눌러 주세요.',1)}
+  armed='';draw()}
+
+$('gf').addEventListener('submit',async e=>{e.preventDefault();pin=$('pin').value.trim();if(!pin)return;$('gerr').textContent='';net('확인하는 중입니다');
+  try{const r=await call({op:'list'});if(r.err)return locked();mem.set('pin',pin);gate=false;list=r.list;name=r.name;net('');draw()}catch{net('인터넷 연결을 확인해 주세요.',1)}});
+$('grades').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(b){gr=+b.dataset.gr;mem.set('gr',gr);draw()}});
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;room={gr,cl:+b.dataset.cl};st=null;cfg=null;editing=false;armed='';tab=0;draw();scrollTo(0,0);load()});
+$('home').addEventListener('click',()=>{if(working||queue.length)return net('저장이 끝난 뒤에 눌러 주세요.',1);room=null;st=null;cfg=null;armed='';draw();load()});
+$('f').addEventListener('input',()=>{for(const k of['from','to','gone','abs'])cfg[k]=$(k).value;cfg.t3=$('t3').checked;armed='';draw()});
+$('pan').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const s=parse(cfg.abs,'').out,n=+b.dataset.n;s.has(n)?s.delete(n):s.add(n);cfg.abs=[...s].sort((a,b)=>a-b).join(', ');armed='';fill();draw()});
+$('f').addEventListener('submit',e=>{e.preventDefault();const r=roster();if(r.err||working)return;
+  if(st&&st.rs.some(R=>R.win.some(w=>w!=null))&&armed!=='draw'){armed='draw';return draw()}
+  const{t3,...form}=cfg;big({op:'draw',here:r.here,form,t3})});
+$('cancel').addEventListener('click',()=>{editing=false;armed='';draw()});
+$('redo').addEventListener('click',()=>{if(working||queue.length)return;editing=true;armed='';newCfg();draw();scrollTo(0,0)});
+$('back').addEventListener('click',()=>{if(armed!=='back'){armed='back';return draw()}big({op:'back'})});
+$('send').addEventListener('click',e=>{if(e.target.id==='resend')big({op:'send'})});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){tab=+b.dataset.r;armed='';draw()}});
+$('msg').addEventListener('click',e=>{if(e.target.id==='next'){tab++;draw();$('play').scrollIntoView()}});
+$('games').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
+  const t=b.dataset.g==='t',[r,g]=t?['t',0]:b.dataset.g.slice(1).split('-').map(Number),cur=t?st.third.win:st.rs[r].win[g],k=cur===+b.dataset.k?null:+b.dataset.k;
+  queue.push({op:'win',id:st.id,r,g,k,p:playersOf(st,r,g)});setWin(st,r,g,k);armed='';draw();flush();});
+$('pr').addEventListener('click',()=>window.print());
+addEventListener('beforeunload',e=>{if(queue.length)e.preventDefault()});
+let beat=0;setInterval(()=>{if(document.hidden)return;beat++;if(room||beat%2===0)load(true)},8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
+draw();load();
+}
+</script></body></html>
